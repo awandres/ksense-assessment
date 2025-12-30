@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Healthcare Assessment</title>
+  </head>
+  <body>
+    <h1>Healthcare API Assessment</h1>
+    <button onclick="run()">Run Assessment</button>
+
+    <h3>High Risk:</h3>
+    <p id="highRisk"></p>
+
+    <h3>Fever:</h3>
+    <p id="fever"></p>
+
+    <h3>Bad Data:</h3>
+    <p id="badData"></p>
+
+    <h3>Response:</h3>
+    <p id="response"></p>
+
+    <script src="index.js"></script>
+    <script>
+      async function run() {
+        document.getElementById("highRisk").textContent = "Loading...";
+        document.getElementById("fever").textContent = "";
+        document.getElementById("badData").textContent = "";
+        document.getElementById("response").textContent = "";
+
+        var patients = await getAllPatients();
+        var results = processPatients(patients);
+
+        document.getElementById("highRisk").textContent =
+          results.high_risk_patients;
+        document.getElementById("fever").textContent = results.fever_patients;
+        document.getElementById("badData").textContent =
+          results.data_quality_issues;
+
+        var response = await submitResults(results);
+        document.getElementById("response").textContent =
+          JSON.stringify(response);
+      }
+    </script>
+  </body>
+</html>
